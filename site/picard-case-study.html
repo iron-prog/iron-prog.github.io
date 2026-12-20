@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Deepak Tiwari’s MusicBrainz Picard engineering case study: diagnosing synchronized lyrics data loss and save failures, preserving timestamp semantics, and validating a Python regression fix.">
+<meta name="theme-color" content="#11191f">
+<meta property="og:title" content="Preserving synchronized lyrics | Deepak Tiwari">
+<meta property="og:description" content="A MusicBrainz Picard engineering case study on safe iteration, metadata correctness, and regression testing.">
+<meta property="og:type" content="website">
+<title>Preserving Synchronized Lyrics | Deepak Tiwari</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case-study.css">
+<link rel="stylesheet" href="picard-case-study.css">
+</head>
+<body class="case-page picard-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="wrap case-nav" aria-label="Case study navigation">
+<a class="brand" href="index.html"><span class="logo">dt<span>.</span></span><span>Deepak Tiwari</span></a>
+<div class="case-nav-links"><a href="index.html#work">All work</a><a href="https://github.com/metabrainz/picard/pull/3710" target="_blank" rel="noopener noreferrer">Implementation PR</a></div>
+</nav>
+</header>
+<main id="main">
+<section class="case-hero">
+<div class="wrap">
+<p class="eyebrow">MUSICBRAINZ PICARD · ENGINEERING CASE STUDY</p>
+<h1>Preserving synchronized lyrics during metadata saves<span class="accent">.</span></h1>
+<p class="case-intro">A Python regression fix for a cross-platform music tagger: diagnosing unsafe mutation of timed lyric frames, preventing text loss and save failures, and preserving the original timing semantics.</p>
+<div class="case-actions"><a class="button primary" href="https://github.com/metabrainz/picard/pull/3710" target="_blank" rel="noopener noreferrer">View implementation PR #3710</a><a class="button secondary" href="https://github.com/metabrainz/picard/pull/3710/files" target="_blank" rel="noopener noreferrer">Review the code changes</a></div>
+<div class="case-meta"><span>My role: Open-source contributor</span><span>Python · ID3 · LRC / SYLT · Pytest</span><span>Issue: PICARD-3633 · December 2026</span></div>
+</div>
+</section>
+
+<section class="case-results">
+<div class="wrap">
+<h2 class="sr-only">Local regression validation results</h2>
+<div class="case-metrics">
+<div><strong>2</strong><span>Failures reproduced before fix</span></div>
+<div><strong>3/3</strong><span>Targeted regressions passed after fix</span></div>
+<div><strong>649</strong><span>ID3 tests passed</span></div>
+<div><strong>8,596</strong><span>Full-suite tests passed</span></div>
+</div>
+<p class="case-footnote">Recorded local macOS validation, December 18, 2026, on the implementation branch. Skips and subtest results are detailed below. These are test-suite results, not a claim of deployment or upstream merge.</p>
+</div>
+</section>
+
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">CONTEXT</p><h2>A small parser bug with a user-data impact</h2></div>
+<div class="case-problem">
+<article><h3>The problem</h3><p>Picard converts synchronized lyric text into timed ID3 SYLT frames when saving metadata. Each frame carries lyric text and a timestamp. Consecutive timestamps can produce redundant empty frames that require cleanup.</p><p>In the existing cleanup logic, removing frames while iterating caused positions in the original sequence and the modified sequence to diverge. Repeated timestamps could lead to lost lyric text or an <code>IndexError</code> during the save path.</p></article>
+<article><h3>My contribution</h3><p>I traced the failure to <code>_parse_lrc_text</code> in <code>picard/formats/id3.py</code> and reproduced both failure modes. I replaced in-place removal with filtering that evaluates the original, stable sequence of frames.</p><p>The fix retains every non-empty lyric frame, preserves empty frames at distinct timestamps and keeps the final frame. Only redundant empty frames immediately followed by the same timestamp are removed.</p><a class="text-link" href="https://github.com/metabrainz/picard/pull/3710/files" target="_blank" rel="noopener noreferrer">Inspect the implementation and regression tests</a></article>
+</div>
+</section>
+
+<section class="case-architecture">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">METADATA FLOW</p><h2>Fix the transformation, not the entire save system</h2><p>The correction stays inside the lyric parser, where the ordered sequence of parsed frames is normalized before being written to the audio file.</p></div>
+<ol class="arch-flow picard-flow" aria-label="Synchronized lyric metadata transformation">
+<li><h3>Parse lyric text</h3><p>Read timed lyric text and associate each fragment with its timestamp in milliseconds.</p><code>LRC / enhanced LRC</code></li>
+<li><h3>Compare neighbors</h3><p>Evaluate whether each empty frame repeats the timestamp of the next frame.</p><code>Stable input sequence</code></li>
+<li><h3>Build retained frames</h3><p>Filter redundant empty frames without changing the list under iteration.</p><code>Ordered (text, time) pairs</code></li>
+<li><h3>Save metadata</h3><p>Return the retained frames to the existing ID3 write path, preserving real lyric content.</p><code>ID3 SYLT</code></li>
+</ol>
+<div class="arch-note"><strong>Correctness contract:</strong> a repeated timestamp is not sufficient reason to discard a frame. It must also be empty and have a following frame at the same timestamp.</div>
+</div>
+</section>
+
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">ROOT CAUSE</p><h2>Why mutating the list was unsafe</h2><p>A simplified, synthetic example of the cleanup stage. The sample is deliberately small and does not reproduce a user's private lyrics.</p></div>
+<div class="picard-comparison">
+<article class="picard-frame-card">
+<h3>Parsed input</h3><p>Two redundant empty entries precede valid lyric fragments at the same time.</p>
+<ol class="frame-list">
+<li><span class="frame-time">1,000 ms</span><code>(empty)</code><span class="frame-label">Empty</span></li>
+<li><span class="frame-time">1,000 ms</span><code>(empty)</code><span class="frame-label">Empty</span></li>
+<li><span class="frame-time">1,000 ms</span><code>Second</code></li>
+<li><span class="frame-time">1,000 ms</span><code>Third</code></li>
+</ol>
+</article>
+<article class="picard-frame-card before">
+<h3>Before the fix</h3><p>Removing an earlier entry shifts the live indices. A subsequent removal can delete a non-empty frame.</p>
+<ol class="frame-list">
+<li><span class="frame-time">1,000 ms</span><code>(empty)</code></li>
+<li class="frame-lost"><span class="frame-time">1,000 ms</span><code>Second</code><span class="frame-label">Lost</span></li>
+<li><span class="frame-time">1,000 ms</span><code>Third</code></li>
+</ol>
+<p class="frame-note">Result: text loss; other duplicate sequences can also trigger an out-of-range index.</p>
+</article>
+<article class="picard-frame-card after">
+<h3>After the fix</h3><p>Filtering the unchanged input sequence removes only redundant empty frames.</p>
+<ol class="frame-list">
+<li><span class="frame-time">1,000 ms</span><code>Second</code><span class="frame-label">Kept</span></li>
+<li><span class="frame-time">1,000 ms</span><code>Third</code><span class="frame-label">Kept</span></li>
+</ol>
+<p class="frame-note">Result: both lyric fragments remain in their original order.</p>
+</article>
+</div>
+<div class="case-command">
+<h3>Filtering logic (illustrative pseudocode)</h3>
+<pre><code>retained = []
+for i, (text, time) in enumerate(frames):
+    redundant = (
+        not text and i + 1 &lt; len(frames)
+        and time == frames[i + 1][1]
+    )
+    if not redundant:
+        retained.append((text, time))
+
+return retained</code></pre>
+<p>The actual change is available in the implementation PR. This simplified algorithm shows why leaving the input untouched preserves neighbor comparisons and frame order.</p>
+</div>
+</section>
+
+<section class="case-architecture">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">ENGINEERING DECISIONS</p><h2>Preserve the contract while fixing the bug</h2></div>
+<div class="decision-grid">
+<article><h3>Remove only redundant empties</h3><p>Never eliminate non-empty frames just because their timestamps match. Preserve distinct empty timestamps and the final frame instead of broadly deduplicating every timestamp.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> a more conservative transformation may keep some empty timing markers, but it avoids discarding meaningful metadata.</p></article>
+<article><h3>Use stable iteration</h3><p>Build the result from the original frame sequence rather than repeatedly shifting indices. A single forward scan is linear in the number of frames.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> building a retained list uses additional temporary memory in exchange for simpler, safer iteration.</p></article>
+<article><h3>Keep the change format-specific</h3><p>Address the cleanup behavior at the existing ID3 parser boundary. Avoid changing metadata persistence for unrelated file formats or broadening the problem into a full lyric subsystem redesign.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> a localized fix has a smaller regression surface but is not a general-purpose sidecar lyric solution.</p></article>
+<article><h3>Test behavior, not just the exception</h3><p>Check both save completion and preservation of the lyric text and timing. An exception-free save alone cannot detect silent metadata loss.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> more targeted cases take additional test effort, but explicitly protect the behavior users rely on.</p></article>
+</div>
+</div>
+</section>
+
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">VALIDATION</p><h2>Regression evidence before and after</h2><p>Local results show that the targeted failures were reproducible before the change and that the existing ID3 and full Picard suites remained green afterward.</p></div>
+<div class="example-table picard-validation-table">
+<table>
+<thead><tr><th scope="col">Verification</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Duplicate timestamps preserve lyric text</th><td><span class="test-fail">Failed</span> · text lost</td><td><span class="test-pass">Passed</span></td></tr>
+<tr><th scope="row">Duplicate timestamps do not prevent save</th><td><span class="test-fail">Failed</span> · IndexError</td><td><span class="test-pass">Passed</span></td></tr>
+<tr><th scope="row">Distinct empty timestamps are retained</th><td><span class="test-pass">Passed</span></td><td><span class="test-pass">Passed</span></td></tr>
+<tr><th scope="row">ID3 test suite</th><td>Not reported</td><td>649 passed · 16 skipped · 3,078 subtests</td></tr>
+<tr><th scope="row">Full Picard suite</th><td>Not reported</td><td>8,596 passed · 108 skipped · 14,256 subtests</td></tr>
+</tbody>
+</table>
+</div>
+<p class="case-footnote">Local implementation-branch results recorded on macOS, December 18, 2026. Ruff and Git diff checks also passed. The PR records the code and regression tests; test counts reflect that local run rather than a current CI status.</p>
+<div class="case-command">
+<h3>Review and reproduce</h3><p>Inspect the implementation and added tests in PR #3710. In a configured Picard development environment on the implementation branch, run the added regression tests first, then the ID3 tests and the full suite. See the repository's test setup for dependencies and platform-specific requirements.</p>
+<div class="case-actions picard-review-actions"><a class="button secondary" href="https://github.com/metabrainz/picard/pull/3710/files" target="_blank" rel="noopener noreferrer">Implementation and tests</a><a class="text-link" href="https://github.com/metabrainz/picard" target="_blank" rel="noopener noreferrer">Picard repository</a></div>
+</div>
+</section>
+
+<section class="case-example">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">RELATED PICARD WORK</p><h2>Applying the same reliability mindset elsewhere</h2></div>
+<div class="case-problem">
+<article><h3>Preserving WavPack file associations</h3><p>In PR #3719, I investigated what happens when an audio file and its correction file are renamed or moved into a directory with a conflicting filename. A reproduced save-path failure left the audio and correct companion with different basenames.</p><p>The work focuses on keeping related files associated rather than treating every rename as an independent operation.</p><a class="text-link" href="https://github.com/metabrainz/picard/pull/3719" target="_blank" rel="noopener noreferrer">Inspect WavPack PR #3719</a></article>
+<article><h3>Reviewing beyond offscreen tests</h3><p>For PR #3711, I used native macOS testing to investigate a shortcut regression that offscreen tests did not catch. In PR #3715, I reproduced interactions involving session cancellation, autosave and view-update suspension.</p><p>These are separate code reviews, not implementation credits for the reviewed changes.</p><div class="link-list"><a class="text-link" href="https://github.com/metabrainz/picard/pull/3711" target="_blank" rel="noopener noreferrer">Native macOS review #3711</a><a class="text-link" href="https://github.com/metabrainz/picard/pull/3715" target="_blank" rel="noopener noreferrer">Regression review #3715</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="case-end">
+<div class="wrap case-end-grid">
+<div><p class="eyebrow">SCOPE & LIMITATIONS</p><h2>Correctness is a user-facing feature.</h2><p>This implementation targets duplicate-timestamp handling in the ID3 lyric parser. It does not claim support for every lyric format or solve general sidecar file handling. The pull request is the source for the current upstream review and merge status.</p></div>
+<div class="case-actions"><a class="button primary" href="https://github.com/metabrainz/picard/pull/3710" target="_blank" rel="noopener noreferrer">View PR #3710</a><a class="button secondary" href="sbom-case-study.html">Read SBOM case study</a><a class="button secondary" href="index.html#work">Back to selected work</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footer"><span>© 2026 Deepak Tiwari</span><a href="index.html#contact">Get in touch</a></div></footer>
+</body>
+</html>
