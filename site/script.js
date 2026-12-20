@@ -28,7 +28,7 @@ async function showActivity() {
  function githubUrl(value) {
    try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'github.com' && !url.username && !url.password ? url.href : null; } catch { return null; }
  }
- function list(id, items, type) {
+ function list(id, items) {
    if (!Array.isArray(items) || items.length === 0) return;
    const node = document.querySelector(id);
    const entries = [];
@@ -39,7 +39,7 @@ async function showActivity() {
      const link = document.createElement('a');
      link.href = url; link.textContent = item.title; link.target = '_blank'; link.rel = 'noopener noreferrer';
      const detail = document.createElement('small');
-     const label = type === 'repos' ? (item.language || 'Repository') : item.repository + ' #' + item.number;
+     const label = item.repository + ' #' + item.number;
      detail.textContent = label + (item.updated_at ? ' · ' + formatDate(item.updated_at) : '');
      li.append(link, detail); entries.push(li);
    }
@@ -55,9 +55,8 @@ async function showActivity() {
    for (const key of keys) document.querySelector('#activity-' + key).textContent = snapshot.counts[key].toLocaleString('en');
    document.querySelector('#activity-metrics').hidden = false;
    heading.textContent = 'GitHub search snapshot · Updated ' + formatDate(snapshot.updated_at) + ' (UTC)';
-   list('#activity-merged-list', snapshot.merged, 'merged');
-   list('#activity-reviewed-list', snapshot.reviewed, 'reviewed');
-   list('#activity-repos-list', snapshot.repositories, 'repos');
+   list('#activity-merged-list', snapshot.merged);
+   list('#activity-reviewed-list', snapshot.reviewed);
  } catch {
    heading.textContent = 'Snapshot unavailable. Use the direct GitHub links for the latest activity.';
  }
