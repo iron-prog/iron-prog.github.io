@@ -50,7 +50,7 @@ async function showActivity() {
    if (!response.ok) throw new Error('No snapshot');
    const snapshot = await response.json();
    if (!snapshot.updated_at || !snapshot.counts) return;
-   const keys = ['authored','merged','reviewed'];
+   const keys = ['reviewed'];
    if (!keys.every(key => Number.isSafeInteger(snapshot.counts[key]) && snapshot.counts[key] >= 0)) throw new Error('Invalid counts');
    for (const key of keys) document.querySelector('#activity-' + key).textContent = snapshot.counts[key].toLocaleString('en');
    document.querySelector('#activity-metrics').hidden = false;
