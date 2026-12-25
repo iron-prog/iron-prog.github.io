@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11191f">
+<title>RowTrellis Engineering Case Study | Deepak Tiwari</title>
+<meta name="description" content="Designing RowTrellis: a self-hosted Python and PostgreSQL data quality platform with typed ingestion, historical comparison, transactional approval, durable jobs and verified recovery.">
+<link rel="canonical" href="https://iron-prog.github.io/rowtrellis-case-study.html">
+<link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deepak Tiwari">
+<meta property="og:title" content="RowTrellis Engineering Case Study | Deepak Tiwari">
+<meta property="og:description" content="Designing RowTrellis: a self-hosted Python and PostgreSQL data quality platform with typed ingestion, historical comparison, transactional approval, durable jobs and verified recovery.">
+<meta property="og:url" content="https://iron-prog.github.io/rowtrellis-case-study.html">
+<meta property="og:image" content="https://iron-prog.github.io/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RowTrellis Engineering Case Study | Deepak Tiwari">
+<meta name="twitter:description" content="Designing RowTrellis: a self-hosted Python and PostgreSQL data quality platform with typed ingestion, historical comparison, transactional approval, durable jobs and verified recovery.">
+<meta name="twitter:image" content="https://iron-prog.github.io/social-preview.png">
+<meta name="twitter:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case-study.css">
+<link rel="stylesheet" href="rowtrellis-case-study.css">
+<link rel="stylesheet" href="polish.css">
+</head>
+<body class="case-page rowtrellis-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="wrap case-nav" aria-label="Case study navigation">
+<a class="brand" href="index.html" aria-label="Deepak Tiwari — portfolio home"><span class="logo" aria-hidden="true">dt<span>.</span></span><span>Deepak Tiwari</span></a>
+<div class="case-nav-links"><a href="index.html#work">All work</a><a href="https://github.com/iron-prog/rowtrellis" target="_blank" rel="noopener noreferrer">Source code</a></div>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="case-hero">
+<div class="wrap">
+<p class="eyebrow">ROWTRELLIS · INDEPENDENT ENGINEERING PROJECT</p>
+<h1>Reliable data starts before publication<span class="accent">.</span></h1>
+<p class="case-intro">I built RowTrellis, a self-hosted data quality and approval platform for supplier spreadsheets. It validates incoming data, compares it with accepted history, and publishes a new version only after an authorized reviewer makes an explicit decision.</p>
+<div class="case-actions"><a class="button primary" href="https://github.com/iron-prog/rowtrellis" target="_blank" rel="noopener noreferrer">Explore source code</a><a class="button secondary" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/screenshots.md" target="_blank" rel="noopener noreferrer">See the real product screenshots</a><a class="button secondary" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/release-readiness.md" target="_blank" rel="noopener noreferrer">Pilot readiness</a></div>
+<div class="case-meta"><span>My role: Independent author &amp; developer</span><span>Python · FastAPI · PostgreSQL · React · Docker</span><span>v0.10.1 · Self-hosted pilot release candidate · Dec 2026</span></div>
+</div>
+</section>
+<section class="case-results">
+<div class="wrap">
+<h2 class="sr-only">Release verification evidence</h2>
+<div class="case-metrics">
+<div><strong>421</strong><span>Backend tests passed, no skips</span></div>
+<div><strong>93.09%</strong><span>Backend statement/branch coverage</span></div>
+<div><strong>41</strong><span>Frontend tests after identity update</span></div>
+<div><strong>51</strong><span>OpenAPI paths unchanged during rebrand</span></div>
+</div>
+<p class="case-footnote">Documented v0.10.1 verification and subsequent identity-update checks, December 2026. The backend suite ran against native PostgreSQL 16.2 with synthetic fixtures. <a class="rt-inline-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Read the verification record, including limitations.</a></p>
+</div>
+</section>
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">PROBLEM &amp; OWNERSHIP</p><h2>Spreadsheet imports are a data integrity problem.</h2><p>Supplier feeds often arrive as CSV or XLSX, but a successfully parsed file is not necessarily a safe dataset to publish.</p></div>
+<div class="case-problem">
+<article><h3>What goes wrong</h3><p>Invalid prices, duplicate business keys, missing rows and unexpected stock changes can enter downstream inventory systems. Manual spreadsheet comparisons make it difficult to explain why a record changed or disappeared.</p><p>A reliable solution needs to separate parsing success, validation findings, proposed changes and the final business decision.</p></article>
+<article><h3>What I built</h3><p>I designed the ingestion, validation and historical comparison domain; implemented an authenticated API and a React workflow; and added a durable job queue, explicit approval, versioned snapshots, deployment tooling and verification.</p><p>The result is a public pilot candidate with an inspectable codebase, synthetic examples and operational documentation—not a claim of production adoption.</p></article>
+</div>
+</section>
+<section class="case-architecture">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">SYSTEM DESIGN</p><h2>A modular backend with deliberate boundaries.</h2><p>The API, trusted local CLI and processing services share the same Python domain logic. PostgreSQL is the transactional source of truth; original files are kept on a shared content-addressed volume.</p></div>
+<div class="rt-system" aria-label="RowTrellis system components">
+<div class="rt-system-row">
+<article class="rt-node"><span class="rt-node-label">Client</span><h3>React dashboard</h3><p>Upload, inspect, compare, review and export.</p><small>TypeScript · Vite</small></article>
+<div class="rt-connector" aria-hidden="true">→</div>
+<article class="rt-node"><span class="rt-node-label">Edge</span><h3>nginx</h3><p>Same-origin web and API proxy.</p><small>Web assets · HTTP / TLS edge</small></article>
+</div>
+<div class="rt-down"><span>Authenticated API requests</span><span aria-hidden="true">↓</span></div>
+<div class="rt-system-domain">
+<h3>Shared Python domain services</h3>
+<div class="rt-system-row rt-service-row">
+<article class="rt-node"><h4>FastAPI</h4><p>Authorization, domain commands and read APIs.</p><small>Pydantic · SQLAlchemy</small></article>
+<article class="rt-node"><h4>Worker &amp; scheduler</h4><p>Durable work, retries, claims and recurring checks.</p><small>PostgreSQL job queue</small></article>
+<article class="rt-node"><h4>Trusted local CLI</h4><p>Operator setup, verification and maintenance.</p><small>Local installation boundary</small></article>
+</div>
+</div>
+<div class="rt-down"><span>Transactional state / original-file access</span><span aria-hidden="true">↓</span></div>
+<div class="rt-system-row rt-storage-row">
+<article class="rt-node rt-storage"><h3>PostgreSQL 16</h3><p>Workspace state, contract versions, submissions, decisions, snapshots, job records.</p><small>Alembic migrations</small></article>
+<article class="rt-node rt-storage"><h3>Shared file volume</h3><p>Content-addressed original uploads, with source integrity evidence.</p><small>SHA-256 · source provenance</small></article>
+</div>
+</div>
+<div class="arch-note"><strong>Architectural choice:</strong> a modular application and one database avoid unnecessary distributed coordination in this pilot. Files remain outside the relational database, while metadata, approval and the accepted head use transactional persistence.</div>
+<div class="rt-doc-links"><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Full architecture</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/data-model.md" target="_blank" rel="noopener noreferrer">Data model &amp; ER diagrams</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/production.md" target="_blank" rel="noopener noreferrer">Deployment topology</a></div>
+</div>
+</section>
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">DOMAIN WORKFLOW</p><h2>Five stages, one explicit publication boundary.</h2><p>Validation and comparison generate evidence. They cannot, by themselves, alter the accepted dataset.</p></div>
+<ol class="arch-flow" aria-label="Supplier spreadsheet lifecycle">
+<li><span class="arch-step">1</span><h3>Ingest</h3><p>Bound parsing by file, row and field limits. Normalize selected columns and preserve the original file hash.</p><code>CSV / XLSX → staged rows</code></li>
+<li><span class="arch-step">2</span><h3>Validate</h3><p>Apply a versioned contract: required fields, types, ranges and uniqueness. Count exact findings while bounding details.</p><code>Pass / review / block</code></li>
+<li><span class="arch-step">3</span><h3>Compare</h3><p>Use typed keys and the accepted history to calculate additions, modifications, removals and carried data.</p><code>Full / delta proposal</code></li>
+<li><span class="arch-step">4</span><h3>Review</h3><p>Reject blocking errors. Require acknowledgement and a note for warnings; refresh stale proposals before approval.</p><code>Authorized decision</code></li>
+<li><span class="arch-step">5</span><h3>Publish</h3><p>Commit the decision, immutable numbered snapshot and updated head; retain source-row provenance.</p><code>Accepted JSON / CSV</code></li>
+</ol>
+<div class="arch-note"><strong>Critical invariant:</strong> data must never be accepted merely because a file was parsed or a scheduled job succeeded. Publication requires an explicit authorized decision against current evidence.</div>
+<div class="rt-doc-links"><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/workflow.md" target="_blank" rel="noopener noreferrer">Workflow and failure paths</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/validation.md" target="_blank" rel="noopener noreferrer">Validation rules</a></div>
+</section>
+<section class="case-example">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">HISTORICAL COMPARISON</p><h2>The same file can mean two different things.</h2><p>Full imports replace the intended dataset; delta imports change only the supplied keys. An omitted record is not necessarily a deletion.</p></div>
+<div class="rt-comparison" aria-label="Illustrative comparison of full and delta import modes">
+<article class="rt-example-card"><h3>Accepted version 1</h3><p>Current inventory before import</p><dl class="rt-records"><div><dt>SKU A</dt><dd>10 units</dd></div><div><dt>SKU B</dt><dd>7 units</dd></div><div><dt>SKU C</dt><dd>3 units</dd></div></dl></article>
+<article class="rt-example-card"><h3>Incoming feed</h3><p>Only A and D appear</p><dl class="rt-records"><div><dt>SKU A</dt><dd>12 units</dd></div><div><dt>SKU D</dt><dd>5 units</dd></div></dl></article>
+<article class="rt-example-card"><h3>Full proposal</h3><p>Replace the accepted dataset</p><dl class="rt-records"><div><dt>SKU A</dt><dd><span class="rt-change modified">Modified</span> 12</dd></div><div><dt>SKU B</dt><dd><span class="rt-change removed">Removed</span></dd></div><div><dt>SKU C</dt><dd><span class="rt-change removed">Removed</span></dd></div><div><dt>SKU D</dt><dd><span class="rt-change added">Added</span> 5</dd></div></dl></article>
+<article class="rt-example-card"><h3>Delta proposal</h3><p>Keep records omitted from the feed</p><dl class="rt-records"><div><dt>SKU A</dt><dd><span class="rt-change modified">Modified</span> 12</dd></div><div><dt>SKU B</dt><dd><span class="rt-change carried">Carried</span> 7</dd></div><div><dt>SKU C</dt><dd><span class="rt-change carried">Carried</span> 3</dd></div><div><dt>SKU D</dt><dd><span class="rt-change added">Added</span> 5</dd></div></dl></article>
+</div>
+<p class="case-footnote">Illustrative synthetic rows, not a customer dataset or live application screenshot. Both proposals must still pass projected-state validation and explicit approval.</p>
+<div class="rt-doc-links"><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/comparison.md" target="_blank" rel="noopener noreferrer">Comparison semantics</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/images/screenshots/comparison.png" target="_blank" rel="noopener noreferrer">View actual comparison screen</a></div>
+</div>
+</section>
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">ENGINEERING DECISIONS</p><h2>Correctness under retries, races and partial failure.</h2><p>These constraints matter more than just building a successful import on the happy path.</p></div>
+<div class="decision-grid">
+<article><h3>Transactional approval &amp; historical lineage</h3><p>Recheck the candidate, validation evidence and current accepted head at approval time. Persist the decision and new snapshot together; a stale proposal must be recomputed instead of silently overwriting a newer version.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> materializing immutable full snapshots uses more storage than keeping only diffs, but provides explicit versioned exports and traceable source records.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/approval.md" target="_blank" rel="noopener noreferrer">Approval invariants</a></article>
+<article><h3>Durable background processing</h3><p>Store jobs in PostgreSQL rather than relying exclusively on process memory. Workers claim leases, recover expired claims, and apply idempotency and retry limits. Fencing protects against an old claim completing after recovery.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> a database-backed queue reduces infrastructure for the pilot; queue contention and throughput still need measurement at the intended workload.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/processing.md" target="_blank" rel="noopener noreferrer">Job lifecycle and recovery</a></article>
+<article><h3>Workspace isolation &amp; role separation</h3><p>Use scoped authorization and revocable sessions. Administrator, contributor, reviewer and viewer roles separate grants from day-to-day decisions. The server resolves the reviewer identity, rather than trusting user-supplied actor information.</p><p class="decision-tradeoff"><strong>Boundary:</strong> isolation is application-enforced, not PostgreSQL row-level security; the installation operator and database administrator are trusted.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/auth-api.md" target="_blank" rel="noopener noreferrer">API and authorization</a></article>
+<article><h3>Schema integrity &amp; bounded work</h3><p>Keep contract versions immutable, retain hashes and source-row provenance, preserve exact finding counts, and cap detailed results. Alembic checks document schema evolution; incompatible downgrades are refused where necessary to preserve history.</p><p class="decision-tradeoff"><strong>Trade-off:</strong> bounded detail protects the verification path, but consumers must not mistake truncated findings for complete issue counts.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/validation.md" target="_blank" rel="noopener noreferrer">Data contract behavior</a></article>
+</div>
+</section>
+<section class="case-architecture">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">FAILURE-ORIENTED VALIDATION</p><h2>What the verification suite is designed to catch.</h2></div>
+<div class="example-table rt-test-table" role="region" aria-label="Engineering failure modes and verification evidence" tabindex="0">
+<table><thead><tr><th scope="col">Failure scenario</th><th scope="col">Required outcome</th><th scope="col">Documented check</th></tr></thead><tbody>
+<tr><th scope="row">Malformed spreadsheet or invalid key</th><td>Bound input; report validation evidence without approval.</td><td>Parser limits, invalid types, formulas, duplicate keys and rule tests.</td></tr>
+<tr><th scope="row">Concurrent approvals / stale candidate</th><td>One terminal acceptance; stale data cannot advance the head.</td><td>Competing approval and rejection races; refresh and retry tests.</td></tr>
+<tr><th scope="row">Cross-workspace resource or revoked access</th><td>Deny out-of-scope operations; derive the actor server-side.</td><td>Real PostgreSQL and HTTP checks for role denial, isolation and revoked sessions.</td></tr>
+<tr><th scope="row">Worker exits before commit</th><td>Roll back incomplete domain writes; recover without duplicate committed submissions.</td><td>Independent subprocess exit, expired claims, fencing, and replay tests.</td></tr>
+<tr><th scope="row">Database outage or operator recovery</th><td>Report unavailable readiness; restore the accepted state and linked originals.</td><td>Native PostgreSQL restart and dump/archive/restore into a separate target.</td></tr>
+</tbody></table>
+</div>
+<p class="case-footnote">These are documented native and integration verification scenarios, not an independent security audit or a guarantee under every production failure mode.</p>
+<div class="rt-doc-links"><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Read test evidence by development phase</a></div>
+</div>
+</section>
+<section class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">DELIVERY &amp; OPERATIONS</p><h2>Beyond the API: running and recovering the system.</h2><p>A deployable backend needs reliable setup and operational visibility, not just working endpoints.</p></div>
+<div class="case-problem">
+<article><h3>Operational controls</h3><p>Docker Compose configurations, migration steps, authenticated aggregate metrics, processing readiness, quotas, and documented backup and restore procedures. Separate API, worker and scheduler responsibilities support independent process recovery.</p><p>Prometheus metrics can make health and processing behavior visible without disclosing raw customer records.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/production.md" target="_blank" rel="noopener noreferrer">Production runbook</a></article>
+<article><h3>Reproducible development</h3><p>Verification covers locked dependencies, Ruff, strict type checks, PostgreSQL integration, migration consistency, frontend tests/build and native CLI/HTTP/job smoke checks. CI also defines container and browser smoke workflows.</p><p>Repository records include phase-by-phase results and explicitly describe unavailable tooling or unfinished deployment gates.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">Inspect CI workflow runs</a></article>
+</div>
+<div class="case-command">
+<h3>Inspect and evaluate locally</h3>
+<p>Use the public repository and its local evaluation guide with Docker Compose on a development machine. The repository includes synthetic supplier feeds and its own reproducible verification commands.</p>
+<pre tabindex="0" aria-label="Clone RowTrellis for local evaluation"><code>git clone https://github.com/iron-prog/rowtrellis.git
+cd rowtrellis
+# Follow README.md for .env setup, startup and initial invitation.
+# See docs/developer-guide.md for dedicated test database setup.</code></pre>
+<div class="case-actions rt-doc-links"><a class="button secondary" href="https://github.com/iron-prog/rowtrellis#quick-start--local-evaluation" target="_blank" rel="noopener noreferrer">Local setup guide</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/developer-guide.md" target="_blank" rel="noopener noreferrer">Developer verification guide</a><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/screenshots.md" target="_blank" rel="noopener noreferrer">Product walkthrough</a></div>
+</div>
+</section>
+<section class="case-example">
+<div class="wrap case-section">
+<div class="case-heading"><p class="eyebrow">WHAT I LEARNED</p><h2>Build the invariant first, then prove it.</h2></div>
+<div class="case-problem">
+<article><h3>Backend engineering</h3><p>Precise data semantics, authorization boundaries and transaction behavior drive the architecture. Tests must include real database constraints, conflicting actions, stale state and abandoned work—not only isolated domain functions.</p></article>
+<article><h3>Next validation gates</h3><p>The project is a self-hosted pilot candidate. Fresh locked builds, full container and TLS recovery drills, actual browser acceptance, capacity and security review are deployment gates. I do not claim a hosted service, real customer deployment or audited production security.</p><a class="text-link" href="https://github.com/iron-prog/rowtrellis/blob/main/docs/release-readiness.md" target="_blank" rel="noopener noreferrer">Release-readiness checklist</a></article>
+</div>
+</div>
+</section>
+<section class="case-end">
+<div class="wrap case-end-grid">
+<div><p class="eyebrow">EXPLORE THE IMPLEMENTATION</p><h2>Engineering evidence you can inspect.</h2><p>RowTrellis demonstrates independent backend, data and systems engineering alongside my upstream open-source contributions. The public source code, tests, synthetic examples and documentation are available for review.</p></div>
+<div class="case-actions"><a class="button primary" href="https://github.com/iron-prog/rowtrellis" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="button secondary" href="resume.html">View résumé</a><a class="button secondary" href="index.html#work">Back to selected work</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footer"><span>© 2026 Deepak Tiwari</span><a href="index.html#contact">Get in touch</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* RowTrellis case study, extending the existing portfolio case-study design. */
+.rowtrellis-case .case-hero{background:radial-gradient(ellipse at 85% 10%,#244a43 0,transparent 48%),var(--bg)}
+.rt-inline-link{color:#2b5b3c;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.rt-system{padding:clamp(14px,3vw,28px);background:#f6f9f4;border:1px solid #c9d8c9;border-radius:14px}
+.rt-system-row{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:stretch;gap:12px}
+.rt-node{min-width:0;border:1px solid #cdd9ce;background:white;border-radius:10px;padding:18px}
+.rt-node h3,.rt-node h4{margin:4px 0 7px;font-size:19px;line-height:1.25;letter-spacing:-.025em}
+.rt-node p{font-size:14px;color:#4d6355;margin:0 0 8px;line-height:1.5}
+.rt-node small{font-size:12px;color:#345b40;font-weight:650;overflow-wrap:anywhere}
+.rt-node-label{font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#366447}
+.rt-connector{display:grid;place-items:center;color:#50775a;font-size:27px;font-weight:600}
+.rt-down{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;font-size:12px;font-weight:650;color:#42634b;margin:8px 0}
+.rt-down span[aria-hidden]{font-size:25px;line-height:1.3}
+.rt-system-domain{padding:16px;background:#dfece0;border:1px solid #bdd2be;border-radius:12px}
+.rt-system-domain>h3{font-size:18px;color:#2b4f34;margin:0 0 14px;letter-spacing:-.02em}
+.rt-service-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rt-storage-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rt-storage{background:#18332e;border-color:#18332e;color:#f1f8ee}
+.rt-storage p{color:#d3e1d4}
+.rt-storage small{color:#c3e2bf}
+.rt-doc-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:20px}
+.rt-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rt-example-card{background:white;border:1px solid #c9d8c9;border-radius:11px;padding:22px}
+.rt-example-card h3{margin:0 0 4px;font-size:21px;line-height:1.25;letter-spacing:-.035em}
+.rt-example-card>p{color:var(--muted);font-size:14px;margin:0 0 13px}
+.rt-records{margin:0}
+.rt-records>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e1e9df}
+.rt-records dt{font-family:var(--mono);font-weight:700;font-size:13px}
+.rt-records dd{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0;font-size:13px;color:#3d5446}
+.rt-change{padding:3px 7px;font-size:12px;font-weight:700;border-radius:5px;background:#e3ece0;color:#31523c}
+.rt-change.added{background:#dceee0;color:#256139}
+.rt-change.removed{background:#f4dfdb;color:#8a322b}
+.rt-change.modified{background:#f3e7ce;color:#795514}
+.rt-change.carried{background:#e6edf0;color:#3b505d}
+.rt-test-table th,.rt-test-table td{min-width:0;overflow-wrap:anywhere}
+.rt-test-table tbody th{width:24%;color:#263c2c}
+.rt-test-table td{color:#4d6254}
+.rt-test-table:focus-visible,.rowtrellis-case pre:focus-visible{outline:3px solid #4c96dd;outline-offset:3px}
+.rowtrellis-case .decision-grid .decision-tradeoff{margin-bottom:12px}
+@media(max-width:850px){.rt-service-row{grid-template-columns:1fr}.rt-system-domain{padding:13px}}
+@media(max-width:600px){.rt-system-row,.rt-storage-row{grid-template-columns:1fr;gap:8px}.rt-connector{font-size:25px;line-height:1;transform:rotate(90deg)}.rt-comparison{grid-template-columns:1fr}.rt-node,.rt-example-card{padding:16px}.rt-test-table table{min-width:550px}.rt-doc-links{gap:12px;align-items:flex-start}.rt-doc-links a{overflow-wrap:anywhere}.rowtrellis-case .case-metrics strong{font-size:clamp(29px,7vw,38px)}}

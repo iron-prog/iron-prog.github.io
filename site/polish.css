@@ -1,0 +1,151 @@
+/* Accessibility and responsive refinements, shared by all portfolio pages. */
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 3px solid #2b6bb0;
+  outline-offset: 3px;
+}
+:is(.site-header, .hero, .contact-section, .case-hero, .case-end, footer)
+  :is(a, button, [tabindex="0"]):focus-visible {
+  outline-color: #bffc7e;
+}
+.skip:focus {
+  top: 10px;
+  color: #162027;
+  background: white;
+  outline: 3px solid #2b6bb0;
+  outline-offset: 2px;
+}
+main:focus, section[tabindex="-1"]:focus { outline: none; }
+
+/* Use an underline in addition to link color, without underscoring buttons. */
+.text-link, .link-list a, .activity-list a, .experience-list article > a,
+.all-work > a:not(.button), .contact-details a, .profile-links a,
+.panel-footer a, .footer a, .resume-back, .copy {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.button { min-height: 44px; max-width: 100%; text-align: center; white-space: normal; }
+.filter { min-height: 44px; }
+.menu, .copy { min-height: 44px; }
+.nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.hero-actions, .case-actions, .resume-actions, .contact-actions { max-width: 100%; }
+.hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); }
+.featured-card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.hero-content, .feature-info, .feature-visual, .hero-panel, .research-panel,
+.recognition-card > div, .role-label > div, .timeline-entry article > div,
+.section-head > *, .research-grid > *, .about-grid > *, .contact-grid > * {
+  min-width: 0;
+}
+h1, h2, h3, h4, .brand, .contact-details, .link-list, .activity-list, .panel-top {
+  overflow-wrap: anywhere;
+}
+.panel-top, .panel-footer { flex-wrap: wrap; }
+.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.metrics strong, .research-stat strong { overflow-wrap: anywhere; }
+.activity-list small { font-size: 13px; }
+.activity-list small a { font-size: 13px; }
+#repositories { scroll-margin-top: 10px; }
+.example-table { max-width: 100%; }
+.case-command pre { max-width: 100%; }
+.resume-page { overflow-wrap: anywhere; }
+.resume-links { min-width: 0; }
+.resume-nav .resume-actions { min-width: 0; }
+
+/* The compact menu only collapses when the script successfully binds it.
+   Without JavaScript, all navigation links remain available. */
+@media (min-width: 961px) {
+  .nav { gap: clamp(12px, 2.2vw, 30px); }
+  .nav-links { gap: clamp(12px, 1.65vw, 24px); }
+  .menu { display: none; }
+}
+@media (max-width: 960px) {
+  html { scroll-padding-top: 76px; }
+  .home-page .site-header { position: static; }
+  .home-page .site-header.menu-enhanced { position: sticky; top: 0; }
+  .home-page .nav { height: auto; min-height: 64px; flex-wrap: wrap; gap: 4px 12px; padding-block: 10px; position: relative; }
+  .home-page .nav-links {
+    display: flex; position: static; flex: 1 1 100%; flex-direction: row;
+    flex-wrap: wrap; align-items: center; gap: 2px 14px;
+    padding: 3px 0 0; background: transparent; border: 0;
+  }
+  .home-page .nav-links a { padding: 6px 0; }
+  .home-page .nav-links a.nav-contact { padding: 7px 12px; }
+  .home-page .menu-enhanced .nav { height: 64px; flex-wrap: nowrap; padding-block: 0; }
+  .home-page .menu-enhanced .menu { display: inline-flex; align-items: center; gap: 6px; }
+  .home-page .menu-enhanced .nav-links {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px;
+    background: #17252a; padding: 12px 20px; border-bottom: 1px solid #45564d;
+    max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto;
+  }
+  .home-page .menu-enhanced .nav-links.open { display: flex; }
+  .home-page .menu-enhanced .nav-links a { padding: 9px 12px; }
+  .home-page .menu-enhanced .nav-links a.nav-contact { margin-top: 4px; }
+}
+@media (max-width: 900px) {
+  .hero-grid, .featured-card, .section-head, .research-grid, .about-grid,
+  .contact-grid, .recognition-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 30px; padding-block: 48px; }
+  .hero-panel { width: 100%; max-width: 580px; }
+  .section-head { gap: 16px; }
+  .section-head > p { justify-self: start; }
+  .feature-visual { border-left: 0; border-top: 1px solid #cfdbce; }
+  .research-grid, .about-grid, .contact-grid { gap: 28px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  #repositories { grid-column: 1 / -1; }
+  #repositories .activity-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+  #repositories .activity-list li { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 16px; }
+  .hero h1 { font-size: clamp(38px, 10vw, 49px); }
+  .hero-actions .button { flex: 1 1 100%; }
+  .hero-description, .contact-section p:not(.eyebrow) { font-size: 16px; }
+  .section h2 { font-size: clamp(29px, 8.5vw, 37px); }
+  .hero-panel h2 { font-size: 28px; }
+  .panel-body, .research-body { padding: 18px; }
+  .metrics strong, .research-stat strong { font-size: 30px; }
+  .recognition-card { grid-template-columns: 38px minmax(0, 1fr); gap: 11px; padding: 16px; }
+  .recognition-icon { width: 38px; height: 38px; }
+  .feature-info, .feature-visual, .project-card, .activity-card { padding: 19px; }
+  .role-label { gap: 10px; }
+  .role-marker { width: 38px; height: 38px; }
+  .timeline-entry { padding-left: 14px; }
+  .timeline-date::after { left: -20px; }
+  .contact-actions .button, .case-actions .button { flex: 1 1 100%; }
+  .case-hero h1 { font-size: clamp(32px, 9vw, 42px); }
+  .case-nav-links { gap: 12px; }
+  .case-nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .resume-nav .resume-actions { justify-content: flex-start; }
+  .resume-page { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .skip { display: none !important; }
+  .resume-page { overflow-wrap: break-word; }
+}
+
+/* RowTrellis feature card: keep both engineering case studies prominent. */
+.featured-card + .featured-card{margin-top:20px}
+.rt-feature-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #c9d8c9;padding-top:16px;margin-top:18px}
+.rt-feature-metrics div{display:flex;flex-direction:column;min-width:0}
+.rt-feature-metrics strong{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.045em;line-height:1.17;color:#25452f;font-variant-numeric:tabular-nums}
+.rt-feature-metrics small{font-weight:600;font-size:12px;line-height:1.35;color:#44604a;overflow-wrap:anywhere}
