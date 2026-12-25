@@ -3,21 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Deepak Tiwari’s Hiero Analytics SBOM dependency landscape case study: architecture, validation, data coverage, package identity and engineering trade-offs.">
+
 <meta name="theme-color" content="#11191f">
-<title>SBOM Dependency Landscape | Deepak Tiwari</title>
+
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="case-study.css">
+
+<title>SBOM Dependency Landscape | Deepak Tiwari</title>
+<meta name="description" content="Engineering case study: a reproducible Python pipeline for Hiero Analytics, normalizing repository SBOMs, dependency identities and dashboard evidence.">
+<link rel="canonical" href="https://iron-prog.github.io/sbom-case-study.html">
+<link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deepak Tiwari">
+<meta property="og:title" content="SBOM Dependency Landscape | Deepak Tiwari">
+<meta property="og:description" content="Engineering case study: a reproducible Python pipeline for Hiero Analytics, normalizing repository SBOMs, dependency identities and dashboard evidence.">
+<meta property="og:url" content="https://iron-prog.github.io/sbom-case-study.html">
+<meta property="og:image" content="https://iron-prog.github.io/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SBOM Dependency Landscape | Deepak Tiwari">
+<meta name="twitter:description" content="Engineering case study: a reproducible Python pipeline for Hiero Analytics, normalizing repository SBOMs, dependency identities and dashboard evidence.">
+<meta name="twitter:image" content="https://iron-prog.github.io/social-preview.png">
+<meta name="twitter:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body class="case-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <nav class="wrap case-nav" aria-label="Case study navigation">
-<a class="brand" href="index.html"><span class="logo">dt<span>.</span></span><span>Deepak Tiwari</span></a>
+<a class="brand" href="index.html" aria-label="Deepak Tiwari — portfolio home"><span class="logo" aria-hidden="true">dt<span>.</span></span><span>Deepak Tiwari</span></a>
 <div class="case-nav-links"><a href="index.html#work">All work</a><a href="https://github.com/hiero-hackers/analytics/pull/746" target="_blank" rel="noopener noreferrer">Implementation PR</a></div>
 </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="case-hero">
 <div class="wrap">
 <p class="eyebrow">HIERO ANALYTICS · ENGINEERING CASE STUDY</p>
@@ -69,7 +90,7 @@
 <div class="wrap case-section">
 <div class="case-heading"><p class="eyebrow">ILLUSTRATIVE EXAMPLE</p><h2>Why coverage and adoption use different denominators</h2><p>Small synthetic example showing the analytical contract. This is not the live Hiero dataset.</p></div>
 <div class="example-grid">
-<div class="example-table"><table><thead><tr><th scope="col">Repository</th><th scope="col">Report</th><th scope="col">Observed packages</th></tr></thead><tbody><tr><th scope="row">A</th><td>Readable</td><td>npm/shared, pypi/example</td></tr><tr><th scope="row">B</th><td>Readable</td><td>npm/shared, npm/other</td></tr><tr><th scope="row">C</th><td>Readable</td><td>None observed</td></tr><tr><th scope="row">D</th><td>Unavailable</td><td>Unknown</td></tr><tr><th scope="row">E</th><td>Error</td><td>Unknown</td></tr></tbody></table></div>
+<div class="example-table" tabindex="0" role="region" aria-label="Illustrative repository SBOM coverage table"><table><thead><tr><th scope="col">Repository</th><th scope="col">Report</th><th scope="col">Observed packages</th></tr></thead><tbody><tr><th scope="row">A</th><td>Readable</td><td>npm/shared, pypi/example</td></tr><tr><th scope="row">B</th><td>Readable</td><td>npm/shared, npm/other</td></tr><tr><th scope="row">C</th><td>Readable</td><td>None observed</td></tr><tr><th scope="row">D</th><td>Unavailable</td><td>Unknown</td></tr><tr><th scope="row">E</th><td>Error</td><td>Unknown</td></tr></tbody></table></div>
 <div class="example-summary">
 <div><strong>60%</strong><span>Report coverage · 3 / 5 targets</span><div class="example-bar"><i style="width:60%"></i></div></div>
 <div><strong>66.67%</strong><span>npm/shared adoption · 2 / 3 readable</span><div class="example-bar"><i style="width:66.67%"></i></div></div>
@@ -80,7 +101,7 @@
 <section class="wrap case-section">
 <div class="case-heading"><p class="eyebrow">VALIDATION</p><h2>Evidence and testing</h2><p>A recorded local implementation-branch test run checked the full repository suite. These numbers are not coverage for the new feature alone.</p></div>
 <div class="validation-grid"><div class="validation-stat"><strong>1,557</strong><span>Full-suite tests passed</span></div><div class="validation-stat"><strong>96.53%</strong><span>Repository-wide coverage</span></div><article><h3>What was tested</h3><ul><li>Malformed responses and partial repository failures.</li><li>Snapshot validation and offline behavior.</li><li>Duplicate identities, missing versions and coverage denominators.</li><li>Analysis tables and dashboard/export output contracts.</li></ul></article></div>
-<div class="case-command"><h3>Reproduce the run from the implementation branch</h3><pre><code>uv run hiero-analytics sbom_landscape --org hiero-ledger
+<div class="case-command"><h3>Reproduce the run from the implementation branch</h3><pre tabindex="0" aria-label="Code example"><code>uv run hiero-analytics sbom_landscape --org hiero-ledger
 uv run hiero-analytics data_api</code></pre><p>Requires the repository setup and appropriate GitHub API access for live collection. Results are time-dependent.</p></div>
 </section>
 <section class="case-end"><div class="wrap case-end-grid"><div><p class="eyebrow">LIMITATIONS & NEXT STEPS</p><h2>Inventory evidence is a starting point.</h2><p>The feature does not resolve full dependency graphs, distinguish runtime and build/CI scopes, or match vulnerabilities. These are important next research questions rather than claims about the current implementation.</p></div><div class="case-actions"><a class="button primary" href="https://github.com/hiero-hackers/analytics/pull/746" target="_blank" rel="noopener noreferrer">Inspect the implementation</a><a class="button secondary" href="index.html#work">Back to selected work</a></div></div></section>

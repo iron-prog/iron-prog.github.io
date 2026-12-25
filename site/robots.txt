@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iron-prog.github.io/sitemap.xml

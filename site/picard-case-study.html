@@ -3,25 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Deepak Tiwari’s MusicBrainz Picard engineering case study: diagnosing synchronized lyrics data loss and save failures, preserving timestamp semantics, and validating a Python regression fix.">
+
 <meta name="theme-color" content="#11191f">
-<meta property="og:title" content="Preserving synchronized lyrics | Deepak Tiwari">
-<meta property="og:description" content="A MusicBrainz Picard engineering case study on safe iteration, metadata correctness, and regression testing.">
-<meta property="og:type" content="website">
-<title>Preserving Synchronized Lyrics | Deepak Tiwari</title>
+
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="case-study.css">
 <link rel="stylesheet" href="picard-case-study.css">
+
+<title>Picard Synchronized Lyrics Case Study | Deepak Tiwari</title>
+<meta name="description" content="Engineering case study: diagnosing duplicate-timestamp lyric data loss, preserving ID3 metadata, and validating a Python regression fix in MusicBrainz Picard.">
+<link rel="canonical" href="https://iron-prog.github.io/picard-case-study.html">
+<link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deepak Tiwari">
+<meta property="og:title" content="Picard Synchronized Lyrics Case Study | Deepak Tiwari">
+<meta property="og:description" content="Engineering case study: diagnosing duplicate-timestamp lyric data loss, preserving ID3 metadata, and validating a Python regression fix in MusicBrainz Picard.">
+<meta property="og:url" content="https://iron-prog.github.io/picard-case-study.html">
+<meta property="og:image" content="https://iron-prog.github.io/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Picard Synchronized Lyrics Case Study | Deepak Tiwari">
+<meta name="twitter:description" content="Engineering case study: diagnosing duplicate-timestamp lyric data loss, preserving ID3 metadata, and validating a Python regression fix in MusicBrainz Picard.">
+<meta name="twitter:image" content="https://iron-prog.github.io/social-preview.png">
+<meta name="twitter:image:alt" content="Deepak Tiwari — Python, backend engineering and open source portfolio">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body class="case-page picard-case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <nav class="wrap case-nav" aria-label="Case study navigation">
-<a class="brand" href="index.html"><span class="logo">dt<span>.</span></span><span>Deepak Tiwari</span></a>
+<a class="brand" href="index.html" aria-label="Deepak Tiwari — portfolio home"><span class="logo" aria-hidden="true">dt<span>.</span></span><span>Deepak Tiwari</span></a>
 <div class="case-nav-links"><a href="index.html#work">All work</a><a href="https://github.com/metabrainz/picard/pull/3710" target="_blank" rel="noopener noreferrer">Implementation PR</a></div>
 </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="case-hero">
 <div class="wrap">
 <p class="eyebrow">MUSICBRAINZ PICARD · ENGINEERING CASE STUDY</p>
@@ -98,7 +116,7 @@
 </div>
 <div class="case-command">
 <h3>Filtering logic (illustrative pseudocode)</h3>
-<pre><code>retained = []
+<pre tabindex="0" aria-label="Code example"><code>retained = []
 for i, (text, time) in enumerate(frames):
     redundant = (
         not text and i + 1 &lt; len(frames)
@@ -126,7 +144,7 @@ return retained</code></pre>
 
 <section class="wrap case-section">
 <div class="case-heading"><p class="eyebrow">VALIDATION</p><h2>Regression evidence before and after</h2><p>Local results show that the targeted failures were reproducible before the change and that the existing ID3 and full Picard suites remained green afterward.</p></div>
-<div class="example-table picard-validation-table">
+<div class="example-table picard-validation-table" tabindex="0" role="region" aria-label="Picard regression validation results">
 <table>
 <thead><tr><th scope="col">Verification</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
